@@ -2,7 +2,7 @@
 
 An enterprise-grade, real-time fraud detection and Anti-Money Laundering (AML) compliance platform built with LangGraph multi-agent orchestration, Kafka event streaming, and human-in-the-loop review for critical cases.
 
----
+
 
 ## Overview
 
@@ -21,7 +21,6 @@ This system autonomously screens financial transactions as they arrive via Kafka
 | Full observability | ELK Stack + LangSmith tracing + structured JSON logging |
 | Append-only audit trail | Compliance-grade immutable event log |
 
----
 
 ## Architecture
 
@@ -88,7 +87,7 @@ transaction_screener  →  entity_resolver  →  aml_detector  →  risk_aggrega
                                                                                 END
 ```
 
----
+
 
 ## Agent Nodes
 
@@ -157,7 +156,7 @@ Generates a Suspicious Activity Report for CRITICAL cases:
 ### 7. Publish Outcome
 Publishes final disposition to Kafka topics and persists to PostgreSQL.
 
----
+
 
 ## Project Structure
 
@@ -233,7 +232,6 @@ ai-automation-finance/
             └── langsmith_eval.py    # LangSmith LLM evaluation
 ```
 
----
 
 ## Tech Stack
 
@@ -251,7 +249,7 @@ ai-automation-finance/
 | **Containerization** | Docker + Docker Compose |
 | **Testing** | pytest + pytest-asyncio + testcontainers |
 
----
+
 
 ## Database Schema
 
@@ -267,7 +265,7 @@ Five core tables power the persistence layer:
 
 LangGraph additionally auto-creates `langgraph_checkpoint_blobs` and `langgraph_checkpoint_writes` for workflow state persistence.
 
----
+
 
 ## Kafka Topics
 
@@ -278,7 +276,7 @@ LangGraph additionally auto-creates `langgraph_checkpoint_blobs` and `langgraph_
 | `aml-alerts` | Outbound | AML pattern match alerts |
 | `case-updates` | Outbound | Case status change events |
 
----
+
 
 ## API Reference
 
@@ -307,7 +305,7 @@ GET /api/v1/review/pending
 ```
 Returns all CRITICAL cases currently interrupted and awaiting analyst decision.
 
----
+
 
 ## Getting Started
 
@@ -381,7 +379,7 @@ python scripts/send_test_transaction.py
 | Kibana | http://localhost:5601 |
 | LangSmith | https://smith.langchain.com |
 
----
+
 
 ## Running Tests
 
@@ -399,7 +397,7 @@ pytest tests/integration/
 python tests/evaluation/langsmith_eval.py
 ```
 
----
+
 
 ## Startup Sequence
 
@@ -415,7 +413,6 @@ When `python main.py` is executed:
 8. Run server + consumer concurrently via `asyncio.gather()`
 9. Graceful shutdown on `SIGINT` / `SIGTERM`
 
----
 
 ## Design Decisions
 
@@ -434,7 +431,7 @@ The consumer only commits offsets after the graph fully completes. If the applic
 ### Why append-only audit log?
 Financial regulators require a complete, tamper-proof record of all decisions. The `audit_log` table is designed to never have rows updated or deleted — only inserted. This creates an immutable chain of custody for every action taken on every transaction.
 
----
+
 
 ## Compliance Notes
 
@@ -443,8 +440,3 @@ Financial regulators require a complete, tamper-proof record of all decisions. T
 - **KYC Integration**: Entity resolver checks KYC status against internal profiles and sanctions lists (OFAC, EU consolidated).
 - **CTR Threshold**: Transactions above the currency transaction reporting threshold ($10,000 USD equivalent) trigger enhanced screening.
 
----
-
-## License
-
-This project is intended for internal use by financial compliance and fraud operations teams.
